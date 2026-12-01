@@ -147,6 +147,26 @@ document.addEventListener('click', (event) => {
     cta_href: link.href,
     page_path: window.location.pathname
   });
+
+  // book_call: same event name as wescalestartups.com, for any link that opens a booking path.
+  const href = link.href || '';
+  if (/#book-growth-audit|calendly\\.com|cal\\.wescalestartups\\.com|wescalestartups\\.com\\/book/.test(href)) {
+    window.dataLayer.push({
+      event: 'book_call',
+      cta_label: label,
+      cta_href: href,
+      page_path: window.location.pathname
+    });
+  }
+});
+
+// booking_complete: Calendly's embed posts calendly.event_scheduled when a booking is made.
+window.addEventListener('message', (event) => {
+  if (!/calendly\\.com$/.test((() => { try { return new URL(event.origin).hostname; } catch { return ''; } })())) return;
+  const data = event.data;
+  if (!data || typeof data !== 'object' || data.event !== 'calendly.event_scheduled') return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'booking_complete', booking_provider: 'calendly', page_path: window.location.pathname });
 });
 
 document.addEventListener('submit', (event) => {
