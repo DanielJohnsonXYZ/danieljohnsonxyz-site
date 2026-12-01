@@ -169,18 +169,17 @@ export const positioning = {
 
 /** Firmographic ICP — explicit bands for self-qualification (growth hub brief). */
 export const icpFirmographics = {
-  // ⚠️ CONFIRM (business): canonical ARR band, unified from three prior variants
-  // ($2M–$20M / £1m–£10m / £1M–£20M) to the homepage-hero value. Change here to
-  // re-flow the whole site.
-  arrBand: "£1M–£20M ARR",
+  // Canonical ARR band: £1M–£10M, confirmed by Daniel 2026-11-01 and matching
+  // wescalestartups.com. Change here to re-flow the whole site.
+  arrBand: "£1M–£10M ARR",
   headcountBand: "~10–50 people",
   /** One-line supplement for hero / about (band + headcount). */
   oneLiner:
-    "Typical clients are B2B SaaS or AI at roughly £1M–£20M ARR (or the equivalent stage in your market), ~10–50 people, and the founder still owning weekly GTM decisions.",
+    "Typical clients are B2B SaaS or AI at roughly £1M–£10M ARR (or the equivalent stage in your market), ~10–50 people, and the founder still owning weekly GTM decisions.",
   /** “You’re a fit if…” bullets — /fractional-cmo and mirrored on home/about. */
   fitIf: [
     "B2B SaaS or AI product with repeat revenue",
-    "£1M–£20M ARR (or the same stage of traction in your market)",
+    "£1M–£10M ARR (or the same stage of traction in your market)",
     "Hired or actively considering your first serious marketing leadership",
     "Founder still owns GTM priorities week to week",
     "~6–18 months to your next funding round or profitability milestone"
@@ -672,7 +671,7 @@ export const homeServiceLadder = [
     body:
       "Senior growth ownership 1–2 days a week. I help make the calls on priorities, reporting, messaging, channels, hiring and agencies, then move more of that into the team.",
     bestFor:
-      "£1M–£20M ARR, founder-led, growth stuck, senior help needed before or alongside a £150k+ full-time CMO hire.",
+      "£1M–£10M ARR, founder-led, growth stuck, senior help needed before or alongside a £150k+ full-time CMO hire.",
     outcome: "Clearer pipeline, better decisions and a team that needs less founder input.",
     href: "/fractional-cmo/",
     cta: "Explore Fractional CMO",
@@ -724,7 +723,7 @@ export const vsAgency = {
     {
       question: "Can I use both a fractional CMO and an agency?",
       answer:
-        "Often yes. The fractional CMO sets priorities, channel rules, and reporting; the agency executes a specific channel inside that framework. The CMO runs the agency relationship instead of the founder. That's frequently the cleanest setup for £1M–£20M ARR teams."
+        "Often yes. The fractional CMO sets priorities, channel rules, and reporting; the agency executes a specific channel inside that framework. The CMO runs the agency relationship instead of the founder. That's frequently the cleanest setup for £1M–£10M ARR teams."
     },
     {
       question: "Is a fractional CMO more expensive than an agency?",
@@ -757,7 +756,7 @@ export const vsFulltimeCMO = {
     { dimension: "When it's right", fractional: "Pre-£10m ARR, growth stuck, no senior owner yet", fulltime: "Post-£10m ARR, growth proven, ready to scale a marketing org", winner: null }
   ],
   whenFractional: [
-    "£1M–£20M ARR or clear post-PMF traction",
+    "£1M–£10M ARR or clear post-PMF traction",
     "Founder still carrying revenue decisions",
     "You need senior judgement now, but a 6-month hire cycle is too slow",
     "You're not yet sure what shape the full-time CMO role should take",
@@ -776,7 +775,7 @@ export const vsFulltimeCMO = {
     {
       question: "Is a fractional CMO cheaper in the UK?",
       answer:
-        "Usually yes on first-year cash and employment risk, when you compare a retainer to the true cost of hiring. A £120k base marketing leader often lands around £170–200k+ in year one once employer National Insurance, pension auto-enrolment, recruiter fees, and a realistic ramp are included, before equity. A 12-month fractional engagement at published anchor pricing is typically lower cash cost, with a 3-month minimum instead of permanent notice periods. Use your own payroll and recruiter quotes for board-ready numbers."
+        "Usually yes on first-year cash and employment risk, when you compare a retainer to the true cost of hiring. A £120k base marketing leader lands around £165k–£180k in year one once employer National Insurance (15% above £5,000), pension auto-enrolment and recruiter fees are included, before bonus, equity and the months of ramp. A 12-month fractional engagement at published anchor pricing is typically lower cash cost, with a 3-month minimum instead of permanent notice periods. Use your own payroll and recruiter quotes for board-ready numbers."
     },
     {
       question: "Can a fractional CMO bridge into a full-time hire?",
@@ -787,6 +786,11 @@ export const vsFulltimeCMO = {
       question: "Will a fractional CMO sit in board meetings?",
       answer:
         "Sometimes, by exception. Fractional engagements are scoped on operating impact, not external representation. Investor calls and board meetings are typically the founder's job until the full-time CMO is in place."
+    },
+    {
+      question: "Is a fractional CMO the same as a full-time marketing director?",
+      answer:
+        "They do different jobs. A marketing director is usually a permanent hire who runs the team and the channels day to day. A fractional CMO owns growth strategy, priorities and hiring decisions for one to two days a week. A common pattern is to bring in a fractional CMO first to set the plan and scope the role, then hire a marketing director to run it. On cost, a permanent director carries employer National Insurance, pension, recruiter fees and notice periods; a fractional engagement at £5k–£8k a month carries none of those."
     },
     {
       question: "What's the per-hour cost difference?",
