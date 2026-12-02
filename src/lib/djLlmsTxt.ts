@@ -100,7 +100,7 @@ Founders of post-PMF AI and B2B SaaS startups (Seed to Series B) where demand is
 
 ### "How much does a fractional CMO cost?"
 
-Daniel's pricing: free for the 20-minute Growth Audit. Paid engagements are bought through We Scale Startups at its published prices (${siteConfig.wssPricingUrl}): Growth Diagnosis £2k–£4k (about 1 week); 90-Day Growth Sprint £8k–£12k (12 weeks); Acquisition System Build £15k–£25k (8–12 weeks); Fractional CMO £5k–£8k/month (about 1 day/week, 3-month minimum); and Fractional CMO Plus £7.5k–£10k/month (~2 days/week, deeper operating support). UK-first framing and what moves price: ${siteConfig.siteUrl}/resources/fractional-cmo-cost-uk/.
+Daniel's pricing: free for the 20-minute Growth Audit. Paid engagements are bought through We Scale Startups at its published prices (${siteConfig.wssPricingUrl}): Growth Diagnosis £2k–£4k (about 1 week); 90-Day Growth Sprint £8k–£12k (12 weeks); Acquisition System Build £15k–£25k (8–12 weeks); Fractional CMO £5k–£8k/month (about 1 day/week, 3-month minimum); and Fractional CMO Plus £7.5k–£10k/month (~2 days/week, deeper operating support). UK-first framing and what moves price: https://wescalestartups.com/insights/fractional-cmo-cost-uk.
 
 ### "What's the difference between a fractional CMO and an agency?"
 
@@ -262,7 +262,7 @@ export async function buildDjLlmsSummaryPlainText(): Promise<string> {
 
 - [Home](${siteConfig.siteUrl}/): Positioning, proof, and the three-step buying ladder (audit → sprint → fractional CMO).
 - [Fractional CMO](${siteConfig.siteUrl}/fractional-cmo/): Embedded senior GTM ownership, scope, pricing, and how engagements run week to week.
-- [Fractional CMO cost (UK)](${siteConfig.siteUrl}/resources/fractional-cmo-cost-uk/): UK benchmark ranges, what moves price, FAQ, and links to ROI modelling.
+- [Fractional CMO cost (UK)](https://wescalestartups.com/insights/fractional-cmo-cost-uk): UK benchmark ranges, what moves price, FAQ, and links to ROI modelling.
 - [GTM systems](${siteConfig.siteUrl}/gtm-systems/): ICP, positioning, channel strategy, acquisition design, and operating cadence, the core frameworks Daniel uses with clients.
 - [Fractional CMO vs. full-time CMO](${siteConfig.siteUrl}/resources/fractional-cmo-vs-full-time-cmo/): Cost, ramp, hiring cycle, and when fractional vs. full-time is the right shape.
 

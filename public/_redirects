@@ -43,8 +43,8 @@ https://www.danieljohnson.xyz/*  https://danieljohnson.xyz/:splat  301
 /faq/                     /resources/faq/  301
 /glossary                 /resources/glossary/  301
 /glossary/                /resources/glossary/  301
-/fractional-cmo-cost-uk   /resources/fractional-cmo-cost-uk/  301
-/fractional-cmo-cost-uk/  /resources/fractional-cmo-cost-uk/  301
+/fractional-cmo-cost-uk   https://wescalestartups.com/insights/fractional-cmo-cost-uk  301
+/fractional-cmo-cost-uk/  https://wescalestartups.com/insights/fractional-cmo-cost-uk  301
 /fractional-cmo-vs-agency   /resources/fractional-cmo-vs-agency/  301
 /fractional-cmo-vs-agency/  /resources/fractional-cmo-vs-agency/  301
 /fractional-cmo-vs-full-time-cmo   /resources/fractional-cmo-vs-full-time-cmo/  301
@@ -56,3 +56,7 @@ https://www.danieljohnson.xyz/*  https://danieljohnson.xyz/:splat  301
 
 # Serve 404.html with a real 404 status for unmatched routes
 /*  /404.html  404
+
+# 2026-12-02 seo-bot run 64: UK cost guide consolidated on wescalestartups.com (canonical had pointed there since 2026-10-31; Google kept showing this copy)
+/resources/fractional-cmo-cost-uk    https://wescalestartups.com/insights/fractional-cmo-cost-uk  301
+/resources/fractional-cmo-cost-uk/   https://wescalestartups.com/insights/fractional-cmo-cost-uk  301

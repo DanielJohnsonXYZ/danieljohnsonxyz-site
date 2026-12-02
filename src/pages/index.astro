@@ -5,7 +5,7 @@ import BrandBar from "../components/BrandBar.astro";
 import heroCutout from "../assets/images/daniel-hero-cutout.webp";
 import danielAircraft from "../assets/images/daniel-aircraft.webp";
 import "../styles/home-v6.css";
-import { buildAggregateRatingSchema, buildFaqPageSchema, buildServiceSchema } from "../lib/schema";
+import { buildFaqPageSchema, buildServiceSchema } from "../lib/schema";
 import { absoluteUrl } from "../lib/utils";
 import { icpFirmographics, proofStats, siteConfig } from "../site";
 
@@ -64,7 +64,6 @@ const homeSchemas = [
       }
     ]
   }),
-  buildAggregateRatingSchema(),
   buildFaqPageSchema(homepageFaq)
 ];
 

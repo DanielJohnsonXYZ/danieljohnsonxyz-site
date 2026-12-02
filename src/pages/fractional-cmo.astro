@@ -4,7 +4,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FractionalCmoIntakeThenCalendly from "../components/FractionalCmoIntakeThenCalendly.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import {
-  buildAggregateRatingSchema,
   buildBreadcrumbSchema,
   buildFaqPageSchema,
   buildServiceSchema,
@@ -131,7 +130,6 @@ const schemas = [
     { name: "Fractional CMO", url: "/fractional-cmo/" }
   ]),
   buildFaqPageSchema(faq),
-  buildAggregateRatingSchema(),
   buildServiceSchema({
     name: "Fractional CMO for Seed to Series B AI & B2B SaaS",
     description:
@@ -405,7 +403,7 @@ const schemas = [
         intro="Three shapes, at the prices published by We Scale Startups, where engagements are bought. Pick the closest fit and we refine on the call."
       />
       <p class="reveal mt-4 text-center text-sm leading-7 text-[color:var(--muted)]">
-        <a class="font-semibold text-[color:var(--ink)] underline underline-offset-4 hover:text-[color:var(--accent)]" href="/resources/fractional-cmo-cost-uk/" data-cta="fractional-pricing-cost-uk">
+        <a class="font-semibold text-[color:var(--ink)] underline underline-offset-4 hover:text-[color:var(--accent)]" href="https://wescalestartups.com/insights/fractional-cmo-cost-uk" data-cta="fractional-pricing-cost-uk">
           Fractional CMO cost (UK): benchmarks & FAQ →
         </a>
         <span aria-hidden="true"> · </span>

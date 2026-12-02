@@ -54,15 +54,7 @@ export function buildPersonSchema() {
       "Experimentation and hypothesis design",
       "AI-native GTM workflows"
     ],
-    sameAs: siteConfig.sameAs,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: proofStats.mentorRating,
-      bestRating: "5",
-      worstRating: "1",
-      reviewCount: proofStats.mentorReviewCount,
-      url: siteConfig.growthMentorReviews
-    }
+    sameAs: siteConfig.sameAs
   };
 }
 

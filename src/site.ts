@@ -327,7 +327,7 @@ export const footerNavigation = {
     { href: "/resources/compare-growth-options/", label: "Compare six growth options" },
     { href: "/resources/fractional-cmo-vs-agency/", label: "Fractional CMO vs. agency" },
     { href: "/resources/fractional-cmo-vs-full-time-cmo/", label: "Fractional CMO vs. full-time CMO" },
-    { href: "/resources/fractional-cmo-cost-uk/", label: "Fractional CMO cost (UK)" },
+    { href: "https://wescalestartups.com/insights/fractional-cmo-cost-uk", label: "Fractional CMO cost (UK)" },
     { href: "/podcast-guest/", label: "Podcast guest" },
     { href: siteConfig.wssPodcastUrl, label: "Luck Doesn't Scale" },
     { href: "/newsletter/", label: "Growth Notes" },
