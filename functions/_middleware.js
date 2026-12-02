@@ -156,6 +156,8 @@ export async function onRequest(context) {
   const body = normalizeSiteCopy(await response.text());
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", "no-store, max-age=0, must-revalidate");
+  // Same as wescalestartups.com: stop the outer Cloudflare zone keeping HTML at the edge after a deploy.
+  headers.set("CDN-Cache-Control", "no-store");
 
   // Enforce the hardened, hash-based CSP, generated per page from its actual inline scripts.
   // The static CSP in public/_headers stays as a resilience fallback if hashing ever throws.
