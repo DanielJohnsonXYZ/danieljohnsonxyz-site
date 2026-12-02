@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeader from "../../components/SectionHeader.astro";
 import { buildBreadcrumbSchema, buildFaqPageSchema } from "../../lib/schema";
-import { ctas, vsAgency } from "../../site";
+import { ctas, siteConfig, vsAgency } from "../../site";
 
 const schemas = [
   buildBreadcrumbSchema([
@@ -14,16 +14,16 @@ const schemas = [
 ];
 
 const tldr =
-  "A fractional CMO is the better fit when growth needs senior judgement, priorities, and operating rhythm. An agency is the better fit when strategy is clear and you need execution capacity in one channel. Many post-PMF teams need both: fractional leadership to set the system, agency support to execute inside it.";
+  "A fractional CMO costs £5k–£8k a month, with a 3-month minimum, and owns growth decisions and reporting. A marketing agency typically costs £6k–£20k a month and runs execution in one or two channels. Pick the fractional CMO when the founder is still making every growth call; pick the agency when strategy is settled and you need production capacity. Many post-PMF teams use both, with the fractional CMO directing the agency.";
 ---
 
 <BaseLayout
-  description="Fractional CMO vs agency for post-PMF AI & B2B SaaS: when each wins, what budget actually buys, how they pair, and the failure modes founders miss."
+  description="A fractional CMO costs £5k–£8k a month and owns growth decisions. An agency costs £6k–£20k and runs channels. When each wins, and when to use both."
   keywords="fractional CMO vs marketing agency, senior GTM vs channel execution, startup agency comparison"
   path="/resources/fractional-cmo-vs-agency/"
   schema={schemas}
   stickyCta={false}
-  title="Fractional CMO vs. Agency | Daniel Johnson"
+  title="Fractional CMO vs Marketing Agency: UK Cost and Fit"
 >
   <section class="hero-section section-space">
     <div class="shell">
@@ -38,6 +38,7 @@ const tldr =
         <aside class="tldr-block text-left">
           <p class="mono text-xs uppercase tracking-[0.18em] text-[color:var(--accent)]">TL;DR</p>
           <p>{tldr}</p>
+          <p class="mt-3 text-sm">Daniel's Fractional CMO engagements are bought through We Scale Startups. <a class="font-semibold underline underline-offset-4" href={siteConfig.wssPricingUrl} rel="noreferrer" target="_blank" data-cta="vs-agency-wss-pricing">See current pricing on wescalestartups.com</a>.</p>
         </aside>
       </div>
     </div>
