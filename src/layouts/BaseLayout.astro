@@ -150,7 +150,7 @@ document.addEventListener('click', (event) => {
 
   // book_call: same event name as wescalestartups.com, for any link that opens a booking path.
   const href = link.href || '';
-  if (/#book-growth-audit|calendly\\.com|cal\\.wescalestartups\\.com|wescalestartups\\.com\\/book/.test(href)) {
+  if (/#book-growth-audit|cal\\.wescalestartups\\.com|wescalestartups\\.com\\/book/.test(href)) {
     window.dataLayer.push({
       event: 'book_call',
       cta_label: label,
@@ -160,13 +160,19 @@ document.addEventListener('click', (event) => {
   }
 });
 
-// booking_complete: Calendly's embed posts calendly.event_scheduled when a booking is made.
+// Preserve the established analytics event, accepting messages only from the actual Cal iframe.
+let bookingReported = false;
 window.addEventListener('message', (event) => {
-  if (!/calendly\\.com$/.test((() => { try { return new URL(event.origin).hostname; } catch { return ''; } })())) return;
+  if (event.origin !== 'https://cal.wescalestartups.com') return;
+  const frame = document.querySelector('[data-fc-cal-iframe]');
+  if (!(frame instanceof HTMLIFrameElement) || event.source !== frame.contentWindow) return;
   const data = event.data;
-  if (!data || typeof data !== 'object' || data.event !== 'calendly.event_scheduled') return;
+  if (!data || typeof data !== 'object' || data.originator !== 'CAL') return;
+  const action = data.method || data.action || data.type;
+  if (!['bookingSuccessfulV2', 'bookingSuccessful'].includes(action) || bookingReported) return;
+  bookingReported = true;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'booking_complete', booking_provider: 'calendly', page_path: window.location.pathname });
+  window.dataLayer.push({ event: 'booking_complete', booking_provider: 'calcom', page_path: window.location.pathname });
 });
 
 document.addEventListener('submit', (event) => {
@@ -238,9 +244,9 @@ const gtmLoaderScript = `(() => {
 
     <!-- Type system (Fraunces · Source Sans 3 · JetBrains Mono) is self-hosted via
          @fontsource in global.css — no render-blocking external font request. -->
-    <!-- Calendly is linked from multiple CTAs — preconnect so the booking page opens fast. -->
-    <link rel="preconnect" href="https://calendly.com" crossorigin />
-    <link rel="dns-prefetch" href="https://calendly.com" />
+    <!-- Cal.com is linked from multiple CTAs — preconnect so the booking page opens fast. -->
+    <link rel="preconnect" href="https://cal.wescalestartups.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cal.wescalestartups.com" />
 
     <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} — Writing`} href="/rss.xml" />
 
