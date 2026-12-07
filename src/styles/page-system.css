@@ -293,14 +293,14 @@ h3[class*="text-3xl"] {
 .hero-photo-card,
 .impact-journey-plot,
 .tldr-block,
-.contact-calendly-panel,
+.contact-cal-panel,
 .contact-message {
   border-radius: var(--radius-lg) !important;
 }
 
 .logo-card,
 .hero-photo-card,
-.contact-calendly-panel,
+.contact-cal-panel,
 .contact-message {
   border-color: var(--line) !important;
   background: var(--surface) !important;

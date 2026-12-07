@@ -6,9 +6,9 @@ const CSP_BASE_DIRECTIVES = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https: blob:",
   "font-src 'self' data:",
-  // GA4 collect hosts (legacy + analytics.google.com) + Clarity + Calendly + Mautic + CF Insights
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://cloudflareinsights.com https://*.calendly.com https://comms.wescalestartups.com",
-  "frame-src https://calendly.com https://www.youtube-nocookie.com https://www.youtube.com",
+  // GA4 collect hosts (legacy + analytics.google.com) + Clarity + Cal.com + Mautic + CF Insights
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://cloudflareinsights.com https://cal.wescalestartups.com https://comms.wescalestartups.com",
+  "frame-src https://cal.wescalestartups.com https://www.youtube-nocookie.com https://www.youtube.com",
   "base-uri 'self'",
   "form-action 'self' mailto: https://comms.wescalestartups.com",
   "frame-ancestors 'self'"

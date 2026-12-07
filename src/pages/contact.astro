@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CfEmailOff from "../components/CfEmailOff.astro";
-import FractionalCmoIntakeThenCalendly from "../components/FractionalCmoIntakeThenCalendly.astro";
+import FractionalCmoIntakeThenCal from "../components/FractionalCmoIntakeThenCal.astro";
 import { customerIoContact, siteConfig, socialLinks } from "../site";
 import { buildBreadcrumbSchema } from "../lib/schema";
 
@@ -34,8 +34,8 @@ const breadcrumb = buildBreadcrumbSchema([
         </p>
 
         <div class="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <div id="book-growth-audit" class="contact-calendly-panel" aria-label="Book a 20-minute Growth Audit">
-            <FractionalCmoIntakeThenCalendly />
+          <div id="book-growth-audit" class="contact-cal-panel" aria-label="Book a 20-minute Growth Audit">
+            <FractionalCmoIntakeThenCal />
           </div>
           <article class="card p-6">
             <p class="card-label">Email</p>
@@ -241,13 +241,13 @@ const breadcrumb = buildBreadcrumbSchema([
 </BaseLayout>
 
 <style>
-  .contact-calendly-panel {
+  .contact-cal-panel {
     min-height: min(720px, calc(100vh - 7rem));
     scroll-margin-top: 7rem;
   }
 
   @media (max-width: 47.9375rem) {
-    .contact-calendly-panel {
+    .contact-cal-panel {
       min-height: 680px;
     }
   }

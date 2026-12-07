@@ -13,7 +13,7 @@ export const siteConfig = {
 
   // Primary booking CTA rotates across the site (hero, mid-page, footer).
   // The label that wins in reviews/tests should become the default here.
-  bookingUrl: "https://calendly.com/wescalestartups",
+  bookingUrl: "https://cal.wescalestartups.com/daniel/20min",
   bookingPageUrl: "/contact/#book-growth-audit",
   bookingLabel: "Book a 20-min Growth Audit",
   bookingNote:
@@ -335,7 +335,7 @@ export const footerNavigation = {
   ],
   contact: [
     { href: `mailto:${siteConfig.email}`, label: "Email Daniel" },
-    // Points at /contact/ rather than straight to Calendly so the message form
+    // Points at /contact/ rather than straight to Cal.com so the message form
     // is reachable for anyone who can't or won't use the calendar embed.
     { href: siteConfig.bookingPageUrl, label: "Contact us" }
   ]

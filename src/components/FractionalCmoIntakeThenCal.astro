@@ -1,13 +1,13 @@
 ---
 import { customerIoContact, siteConfig } from "../site";
 
-const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
+const calEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
 ---
 
 <div
   class="fc-intake-root card overflow-hidden"
   data-fc-intake-root
-  data-calendly-base={calendlyEmbedBase}
+  data-cal-base={calEmbedBase}
   data-form-id={customerIoContact.formId}
 >
   <div class="fc-intake-panel" data-fc-intake-panel>
@@ -96,19 +96,20 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
     </form>
   </div>
 
-  <div class="fc-calendly-panel hidden" data-fc-calendly-panel>
-    <div class="fc-calendly-head">
-      <p class="fc-calendly-copy">Pick a time below. Your details are pre-filled.</p>
+  <div class="fc-cal-panel hidden" data-fc-cal-panel>
+    <div class="fc-cal-head">
+      <p class="fc-cal-copy">Pick a time below. Confirm your booking details in the calendar.</p>
       <button type="button" class="fc-back button-link text-sm" data-fc-back data-cta="fractional-cmo-intake-back">
         ← Edit application
       </button>
     </div>
     <iframe
       title="Book a 20-min Growth Audit with Daniel Johnson"
-      class="fc-calendly-iframe h-[720px] w-full rounded-[1rem] border-0"
-      data-fc-calendly-iframe
+      class="fc-cal-iframe h-[720px] w-full rounded-[1rem] border-0"
+      data-fc-cal-iframe
       loading="lazy"
     ></iframe>
+    <p class="fc-cal-copy mt-3">Calendar not loading? <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" class="button-link">Open the booking page in a new tab</a>.</p>
   </div>
 </div>
 
@@ -117,11 +118,11 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
     const root = document.querySelector("[data-fc-intake-root]");
     if (!root) return;
 
-    const base = root.getAttribute("data-calendly-base") || "https://calendly.com/danieljohnson";
+    const base = root.getAttribute("data-cal-base") || "https://cal.wescalestartups.com/daniel/20min";
     const panelIntake = root.querySelector("[data-fc-intake-panel]");
-    const panelCal = root.querySelector("[data-fc-calendly-panel]");
+    const panelCal = root.querySelector("[data-fc-cal-panel]");
     const form = root.querySelector("[data-fc-intake-form]");
-    const iframe = root.querySelector("[data-fc-calendly-iframe]");
+    const iframe = root.querySelector("[data-fc-cal-iframe]");
     const errEl = root.querySelector("[data-fc-error]");
     const backBtn = root.querySelector("[data-fc-back]");
 
@@ -137,11 +138,11 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
       errEl.hidden = true;
     }
 
-    function buildCalendlySrc(name: string, email: string) {
-      const u = new URL(base);
-      u.searchParams.set("hide_gdpr_banner", "1");
-      u.searchParams.set("name", name.trim());
-      u.searchParams.set("email", email.trim());
+    function buildCalSrc() {
+      const u = new URL(base.replace(/\/$/, "") + "/embed");
+      u.searchParams.set("embed", "inline0");
+      u.searchParams.set("layout", "month_view");
+      u.searchParams.set("theme", "light");
       return u.toString();
     }
 
@@ -184,7 +185,7 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
         /* ignore */
       }
 
-      // Capture the lead server-side before handing off to Calendly. Plenty of
+      // Capture the lead server-side before handing off to Cal.com. Plenty of
       // people fill this in and then never pick a slot; without this the whole
       // enquiry was lost. Fire-and-forget so the calendar never waits on it.
       void fetch("/api/forms", {
@@ -202,10 +203,10 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
           source_page: window.location.href
         })
       }).catch(() => {
-        /* the Calendly booking is still the primary path */
+        /* the Cal.com booking is still the primary path */
       });
 
-      iframe.setAttribute("src", buildCalendlySrc(name, email));
+      iframe.setAttribute("src", buildCalSrc());
       panelIntake?.classList.add("hidden");
       panelCal?.classList.remove("hidden");
       const heading = document.getElementById("book");
@@ -306,11 +307,11 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
     color: #b42318;
   }
 
-  .fc-calendly-panel {
+  .fc-cal-panel {
     padding: 0.5rem;
   }
 
-  .fc-calendly-head {
+  .fc-cal-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -319,7 +320,7 @@ const calendlyEmbedBase = `${siteConfig.bookingUrl.replace(/\/$/, "")}`;
     padding: 0.65rem 0.75rem 0.85rem;
   }
 
-  .fc-calendly-copy {
+  .fc-cal-copy {
     margin: 0;
     font-size: 0.875rem;
     color: var(--muted);

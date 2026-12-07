@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FractionalCmoIntakeThenCalendly from "../components/FractionalCmoIntakeThenCalendly.astro";
+import FractionalCmoIntakeThenCal from "../components/FractionalCmoIntakeThenCal.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import {
   buildBreadcrumbSchema,
@@ -580,7 +580,7 @@ const schemas = [
           </h2>
           <p class="text-lg leading-8 text-[color:var(--muted)]">{siteConfig.bookingNote}</p>
         </div>
-        <FractionalCmoIntakeThenCalendly />
+        <FractionalCmoIntakeThenCal />
       </div>
     </div>
   </section>
