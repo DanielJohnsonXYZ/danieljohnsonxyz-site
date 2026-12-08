@@ -164,13 +164,14 @@ document.addEventListener('click', (event) => {
 let bookingReported = false;
 window.addEventListener('message', (event) => {
   if (event.origin !== 'https://cal.wescalestartups.com') return;
-  const frame = document.querySelector('[data-fc-cal-iframe]');
+  const frame = document.querySelector('[data-fc-cal-inline] iframe');
   if (!(frame instanceof HTMLIFrameElement) || event.source !== frame.contentWindow) return;
   const data = event.data;
   if (!data || typeof data !== 'object' || data.originator !== 'CAL') return;
   const action = data.method || data.action || data.type;
-  if (!['bookingSuccessfulV2', 'bookingSuccessful'].includes(action) || bookingReported) return;
+  if (!['bookingSuccessfulV2', 'bookingSuccessful'].includes(action) || bookingReported || window.__calBookingReported) return;
   bookingReported = true;
+  window.__calBookingReported = true;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'booking_complete', booking_provider: 'calcom', page_path: window.location.pathname });
 });

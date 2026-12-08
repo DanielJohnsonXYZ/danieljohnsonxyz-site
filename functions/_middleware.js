@@ -118,7 +118,8 @@ const SCRIPT_HOSTS = [
   "https://www.google-analytics.com",
   "https://static.cloudflareinsights.com",
   "https://www.clarity.ms",
-  "https://scripts.clarity.ms"
+  "https://scripts.clarity.ms",
+  "https://cal.wescalestartups.com"
 ];
 function buildScriptSrc(hashes) {
   return ["script-src 'self'", ...hashes, ...SCRIPT_HOSTS].join(" ");
